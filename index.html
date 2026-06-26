@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Wildan! 🎂</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #fff0f5;
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            perspective: 1000px;
+            padding: 20px;
+        }
+
+        /* --- ANIMASI BACKGROUND LUAR --- */
+        .balloon {
+            position: absolute;
+            width: 45px;
+            height: 60px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            bottom: -100px;
+            animation: floatUp 7s infinite ease-in;
+            opacity: 0.6;
+            z-index: 1;
+        }
+        .balloon::after {
+            content: "▲";
+            font-size: 8px;
+            position: absolute;
+            bottom: -6px;
+            left: 18px;
+            color: inherit;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -20px;
+            animation: fall 4s linear infinite;
+            z-index: 1;
+            border-radius: 50%;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-120vh) rotate(25deg); }
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* --- KARTU UTAMA (RESPONSIVE & AESTHETIC) --- */
+        .card-container {
+            position: relative;
+            width: 100%;
+            max-width: 350px; 
+            height: 490px;     
+            z-index: 10;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        @media (max-width: 360px) {
+            .card-container {
+                height: 450px;
+            }
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 20px 45px rgba(255, 105, 180, 0.35);
+            border-radius: 30px;
+        }
+
+        .card-container.open .card {
+            transform: rotateY(-180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 10px solid #fff;
+            padding: 25px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* --- SISI DEPAN (MERIAH & RAMAI) --- */
+        .card-front {
+            background: linear-gradient(135deg, #ff9aa2, #ffb7b2);
+            color: white;
+            /* Pola polkadot halus transparan di background kartu */
+            background-image: radial-gradient(rgba(255,255,255,0.3) 15%, transparent 16%);
+            background-size: 16px 16px;
+        }
+
+        /* Hiasan Atas */
+        .card-front::before {
+            content: "🎉 🎈 ✨ 🎈 🎉";
+            font-size: 1.4rem;
+            position: absolute;
+            top: 12px;
+            letter-spacing: 6px;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+        }
+
+        /* Dekorasi Sudut-Sudut Dalam Kartu */
+        .corner-deco {
+            position: absolute;
+            font-size: 1.3rem;
+            opacity: 0.85;
+            animation: bounce 2s infinite alternate;
+        }
+        .tl { top: 45px; left: 15px; }
+        .tr { top: 45px; right: 15px; animation-delay: 0.5s; }
+        .bl { bottom: 65px; left: 15px; animation-delay: 1s; }
+        .br { bottom: 65px; right: 15px; animation-delay: 1.5s; }
+
+        .card-front h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.1rem;
+            text-shadow: 3px 3px 0px #ff4757, 5px 5px 10px rgba(0,0,0,0.15);
+            margin-top: 10px;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+
+        .name-tag {
+            font-family: 'Fredoka One', cursive;
+            background: linear-gradient(135deg, #fff, #fff0f5);
+            color: #ff6b6b;
+            padding: 6px 25px;
+            border-radius: 50px;
+            font-size: 1.7rem;
+            margin: 12px 0;
+            box-shadow: 0 5px 0px #ff7675, 0 10px 20px rgba(0,0,0,0.1);
+            animation: popIn 1s ease-out, bounce 2s infinite;
+            letter-spacing: 1px;
+            border: 2px dashed #ff9aa2;
+        }
+
+        /* Komponen Kue Meriah */
+        .cake-group {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 5px 0;
+            animation: wiggle 1.2s infinite ease-in-out;
+        }
+
+        .mini-candle {
+            font-size: 24px;
+        }
+
+        .cake-wrapper {
+            position: relative;
+            font-size: 75px;
+        }
+        
+        .cake-wrapper::after {
+            content: "🔥";
+            font-size: 20px;
+            position: absolute;
+            top: -12px;
+            left: 28px;
+            animation: blink 0.4s infinite alternate;
+        }
+
+        .front-footer {
+            font-size: 0.9rem;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-top: 5px;
+        }
+
+        .click-me {
+            background: linear-gradient(135deg, #ffd3b6, #ffebd9);
+            color: #d45050;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 0px #ffb7b2, 0 8px 15px rgba(0,0,0,0.1);
+            margin-top: 12px;
+            animation: pulse 1.5s infinite;
+            border: 1px solid #fff;
+        }
+
+        /* --- SISI BELAKANG --- */
+        .card-back {
+            background-color: #fffef0;
+            color: #4a4a4a;
+            transform: rotateY(180deg);
+            justify-content: space-between;
+            background-image: radial-gradient(#ffdfba 15%, transparent 16%);
+            background-size: 20px 20px;
+        }
+
+        /* Banner Atas Belakang */
+        .card-back::before {
+            content: "💐✨🥳✨🌼";
+            font-size: 1.1rem;
+            position: absolute;
+            top: 10px;
+            opacity: 0.8;
+        }
+
+        .card-back h2 {
+            font-family: 'Fredoka One', cursive;
+            color: #ff6b81;
+            font-size: 1.4rem;
+            margin-top: 15px;
+            text-shadow: 1px 1px 0px #ffdac1;
+        }
+
+        .wishes {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 20px;
+            border: 3px dashed #ffb7b2;
+            box-shadow: inset 0 0 10px rgba(255,183,178,0.2);
+            max-height: 270px; 
+            overflow-y: auto;  
+        }
+
+        .signature {
+            font-family: 'Fredoka One', cursive;
+            color: #fff;
+            background: linear-gradient(135deg, #ff7675, #ff6b81);
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            box-shadow: 0 4px 0 #c75656, 0 6px 10px rgba(0,0,0,0.1);
+        }
+
+        /* --- KEYFRAMES ANIMASI --- */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-4deg) scale(1); }
+            50% { transform: rotate(4deg) scale(1.03); }
+        }
+
+        @keyframes blink {
+            0% { opacity: 0.7; transform: scale(0.9) cubic-bezier(0.19, 1, 0.22, 1); }
+            100% { opacity: 1; transform: scale(1.15); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="balloon" style="left: 5%; background-color: #ff9aa2; animation-delay: 0s; color: #ff9aa2;"></div>
+    <div class="balloon" style="left: 25%; background-color: #b5ead7; animation-delay: 2s; animation-duration: 6s; color: #b5ead7;"></div>
+    <div class="balloon" style="left: 50%; background-color: #ffdac1; animation-delay: 1s; animation-duration: 8s; color: #ffdac1;"></div>
+    <div class="balloon" style="left: 70%; background-color: #e2f0cb; animation-delay: 3s; color: #e2f0cb;"></div>
+    <div class="balloon" style="left: 88%; background-color: #c7ceea; animation-delay: 4.5s; animation-duration: 6.5s; color: #c7ceea;"></div>
+
+    <div class="confetti" style="left: 10%; background-color: #ffb7b2; animation-delay: 0s;"></div>
+    <div class="confetti" style="left: 30%; background-color: #ffdac1; animation-delay: 1.5s; animation-duration: 3.5s;"></div>
+    <div class="confetti" style="left: 55%; background-color: #e2f0cb; animation-delay: 0.5s; animation-duration: 5s;"></div>
+    <div class="confetti" style="left: 75%; background-color: #b5ead7; animation-delay: 2s;"></div>
+    <div class="confetti" style="left: 90%; background-color: #c7ceea; animation-delay: 1s; animation-duration: 4.5s;"></div>
+
+    <div class="card-container" onclick="toggleCard()">
+        <div class="card">
+            
+            <div class="card-front">
+                <div class="corner-deco tl">✨</div>
+                <div class="corner-deco tr">🎁</div>
+                <div class="corner-deco bl">🥳</div>
+                <div class="corner-deco br">🌟</div>
+
+                <h1>HAPPY<br>BIRTHDAY</h1>
+                <div class="name-tag">WILDAN ✨</div>
+                
+                <div class="cake-group">
+                    <span class="mini-candle">🕯️</span>
+                    <div class="cake-wrapper">🎂</div>
+                    <span class="mini-candle">🕯️</span>
+                </div>
+
+                <p class="front-footer">Ada pesan spesial buat kamu! 👇</p>
+                <div class="click-me">Buka Kejutan 🎁</div>
+            </div>
+
+            <div class="card-back">
+                <h2>Selamat Ulang Tahun, Wildan! 🥳🎉</h2>
+                
+                <p class="wishes">
+                    Happy birthday Wildan! Semoga di usia yang baru ini kamu makin sukses, sehat selalu, dipanjangkan umurnya, dan semua impian kamu bisa segera terwujud. Tetap jadi temen yang seru, kocak, dan luar biasa ya! 🦖✨ Enjoy your special day! 🎈
+                </p>
+                
+                <div class="signature">Dari: Pacar Mingi</div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleCard() {
+            const cardContainer = document.querySelector('.card-container');
+            cardContainer.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
